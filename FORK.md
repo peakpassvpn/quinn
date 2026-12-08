@@ -302,6 +302,10 @@ releases on crates.io, with selected later fixes backported individually:
     reach the endpoint instead of being retried in the Tokio and
     async-io runtime loops.
 - `quinn-proto` is 0.11.19 and these fixes:
+  - `e533a3fd` (backport, 2026-12-09), a first stream FIN cannot declare
+    a final size below data already received. The validation preserves
+    the receive-state invariant for both receiving and stopped streams
+    (sail#101).
   - `50f5519c`, an illegal ordered read leaves the receive state as it
     was.
   - `5303ccc1`, switching a stream to unordered drops duplicates of
